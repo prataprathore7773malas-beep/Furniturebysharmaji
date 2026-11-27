@@ -2725,7 +2725,7 @@ footer{
         height="100%"
         style="border:0;"
         allowfullscreen=""
-        loading="lazy"
+        loading="eager"
         referrerpolicy="no-referrer-when-downgrade"
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3655.22851235467!2d75.068!3d24.035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3963fc5f00000001%3A0x0!2zMjTCsDAyJzA2LjAiTiA3NcKwMDQnMDguOCJF!5e0!3m2!1sen!2sin!4v1650000000000!5m2!1sen!2sin">
       </iframe>
@@ -3525,7 +3525,7 @@ document
 
 
 /* =========================
-   PROJECT SLIDER (c1-c16.jpeg with taglines)
+   PROJECT SLIDER (c1-c16.jpeg and new1-new25.jpeg with taglines)
 ========================= */
 
 const projects =
@@ -3578,6 +3578,43 @@ Array.from(
   })
 );
 
+
+// Additional completed projects — captions can be edited here.
+projects.push(
+  { image: "new1.jpeg", title: "Thoughtfully Designed Interiors", tag: "Completed Interior · 17" },
+  { image: "new2.jpeg", title: "Crafted for Everyday Living", tag: "Completed Interior · 18" },
+  { image: "new3.jpeg", title: "Timeless Interior Style", tag: "Completed Interior · 19" },
+  { image: "new4.jpeg", title: "Furniture in Harmony", tag: "Completed Interior · 20" },
+  { image: "new5.jpeg", title: "Refined Living Spaces", tag: "Completed Interior · 21" },
+  { image: "new6.jpeg", title: "A Personal Touch", tag: "Completed Interior · 22" },
+  { image: "new7.jpeg", title: "Balanced Interior Design", tag: "Completed Interior · 23" },
+  { image: "new8.jpeg", title: "Warm and Welcoming Spaces", tag: "Completed Interior · 24" },
+  { image: "new9.jpeg", title: "Crafted Interior Details", tag: "Completed Interior · 25" },
+  { image: "new10.jpeg", title: "Contemporary Interior Style", tag: "Completed Interior · 26" },
+  { image: "new11.jpeg", title: "Comfort Meets Design", tag: "Completed Interior · 27" },
+  { image: "new12.jpeg", title: "Considered Spaces", tag: "Completed Interior · 28" },
+  { image: "new13.jpeg", title: "Elegant Interior Finishes", tag: "Completed Interior · 29" },
+  { image: "new14.jpeg", title: "Designed Around Living", tag: "Completed Interior · 30" },
+  { image: "new15.jpeg", title: "A Cohesive Interior", tag: "Completed Interior · 31" },
+  { image: "new16.jpeg", title: "Functional Interior Design", tag: "Completed Interior · 32" },
+  { image: "new17.jpeg", title: "Character in Every Detail", tag: "Completed Interior · 33" },
+  { image: "new18.jpeg", title: "Furniture and Interior Harmony", tag: "Completed Interior · 34" },
+  { image: "new19.jpeg", title: "Understated Elegance", tag: "Completed Interior · 35" },
+  { image: "new20.jpeg", title: "Spaces with Personality", tag: "Completed Interior · 36" },
+  { image: "new21.jpeg", title: "Thoughtful Craftsmanship", tag: "Completed Interior · 37" },
+  { image: "new22.jpeg", title: "A Refined Interior Approach", tag: "Completed Interior · 38" },
+  { image: "new23.jpeg", title: "Everyday Interior Comfort", tag: "Completed Interior · 39" },
+  { image: "new24.jpeg", title: "Distinctive Interior Style", tag: "Completed Interior · 40" },
+  { image: "new25.jpeg", title: "Signature Interior Craft", tag: "Completed Interior · 41" }
+);
+
+// Load all slider images eagerly instead of waiting for navigation.
+const sliderPreloadedImages = [...products, ...projects].map(item => {
+  const img = new Image();
+  img.loading = "eager";
+  img.src = item.image;
+  return img;
+});
 
 let projectIndex=0;
 
